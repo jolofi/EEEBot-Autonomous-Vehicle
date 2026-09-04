@@ -1,7 +1,5 @@
 # EEEBot-Autonomous-Vehicle
 
-EEEBot Autonomous Vehicle
-
 This repository documents the engineering and development of an autonomous, obstacle avoiding vehicle. The system utilizes an ESP32 microcontroller programmed in C++ to execute real time control logic for reliable track navigation. 
 
 Hardware Integration and Assembly
