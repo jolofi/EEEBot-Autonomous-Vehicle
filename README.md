@@ -1,14 +1,27 @@
-# EEEBot-Autonomous-Vehicle
+# EEEBot line-following robot
 
-This repository documents the engineering and development of an autonomous, obstacle avoiding vehicle. The system utilizes an ESP32 microcontroller programmed in C++ to execute real time control logic for reliable track navigation. 
+First-year electronics project at the University of Nottingham. A small car with two ESP32 boards that follows a line using six infrared sensors and PID control. Written in C++ with the Arduino framework.
 
-Hardware Integration and Assembly
+## How it works
 
-- Assembled the physical hardware components and maintained 100 percent reliable hardware communication by accurately soldering infrared and ultrasonic sensors to the main printed circuit board.
-- Integrated line following optical sensor arrays and motor drivers.
-- Managed inter microcontroller communication protocols to ensure stable data transmission and responsive hardware actuation.
+- **Main controller** (`mastercodepw6.ino`): reads the six sensors, works out the line position in millimetres as a weighted average, and runs the PID loop. If the line is lost, it steers from the last known position.
+- **Motor controller** (`slavecodepw6.ino`): receives a 6-byte I2C packet (left speed, right speed, servo angle) and drives the motors and steering servo. It ignores any packet that is not 6 bytes long.
+- **Battery gauge** (`slavecodepw6.ino`): reads the battery voltage with the ADC, sorts it into six levels and sends a 3-bit code to a seven-segment display through 74-series logic.
 
-Control Logic and Optimization
+## PID settings
 
-- Calibrated motor speed and turning radius dynamically by adjusting pulse width modulation (PWM) output thresholds.
-- Achieved a 15 percent reduction in track completion times as a direct result of this performance calibration. 
+| Gain | Value |
+|---|---|
+| Kp | 0.6 |
+| Ki | 0.03 |
+| Kd | 0.22 |
+
+The integral term is limited to +/-300 and the steering correction to +/-30 degrees.
+
+## Files
+
+The two files above are the line-following build. The other sketches are earlier exercises and sign-off tasks from the same module.
+
+## Running it
+
+Open each file in the Arduino IDE with ESP32 board support. Install the `ESP32Encoder` and `ESP32Servo` libraries. Flash one file to each board and join the boards' SDA, SCL and ground.
